@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ADL AUTO — о компании</title>
+<meta name="description" content="ADL AUTO, Астана: продажа автомобилей в рассрочку без банков, выкуп и реализация авто, медиативный договор с юристом.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;600;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0a0a; --bg-2:#111; --card:#141414; --line:#262626; --line-2:#3a3a3a;
+  --muted:#8a8a8a; --soft:#bdbdbd; --fg:#f5f5f5; --white:#fff; --black:#000;
+  --r:20px; --ease:cubic-bezier(.22,.8,.2,1);
+  --display:'Unbounded',system-ui,sans-serif; --body:'Manrope',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden;animation:pageIn .7s var(--ease) both}
+@keyframes pageIn{from{opacity:0}}
+body.leaving{opacity:0;transition:opacity .4s var(--ease)}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+@media (max-width:600px){.wrap{padding:0 16px}}
+
+header{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .4s,border-color .4s;border-bottom:1px solid transparent}
+header.scrolled{background:rgba(10,10,10,.82);backdrop-filter:blur(14px);border-color:var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:72px;gap:16px}
+.logo{font-family:var(--display);font-weight:800;letter-spacing:.06em;font-size:17px}
+.logo span{color:var(--muted);font-weight:300}
+.links{display:flex;gap:28px;font-size:14px;color:var(--soft)}
+.links a:hover{color:var(--fg)}
+@media (max-width:860px){.links{display:none}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 26px;border-radius:99px;font-weight:700;font-size:15px;transition:transform .3s var(--ease),background .3s,border-color .3s;white-space:nowrap}
+.btn:active{transform:scale(.97)}
+.btn .a{transition:transform .3s var(--ease)}
+.btn:hover .a{transform:translateX(4px)}
+.btn-w{background:var(--white);color:var(--black)}
+.btn-w:hover{background:#dcdcdc}
+.btn-b{background:var(--black);color:var(--white)}
+.btn-b:hover{background:#2a2a2a}
+.btn-o{border:1px solid var(--line-2)}
+.btn-o:hover{border-color:var(--white)}
+.nav .btn{padding:10px 20px;font-size:14px}
+
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:140px 0 56px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(55% 45% at 75% 30%,#1d1d1d,transparent 70%)}
+.eyebrow{font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.hero h1{font-family:var(--display);font-weight:800;font-size:clamp(40px,8vw,120px);line-height:.95;letter-spacing:-.03em;margin:20px 0 28px}
+.hero h1 .ln{display:block;overflow:hidden}
+.hero h1 .ln span{display:inline-block;transform:translateY(105%);animation:rise 1.1s var(--ease) forwards}
+.hero h1 .ln:nth-child(2) span{animation-delay:.1s;color:transparent;-webkit-text-stroke:2px var(--fg)}
+.hero h1 .ln:nth-child(3) span{animation-delay:.2s}
+@media (max-width:600px){.hero h1 .ln:nth-child(2) span{-webkit-text-stroke-width:1.2px}}
+@keyframes rise{to{transform:none}}
+.hero-row{display:flex;justify-content:space-between;align-items:flex-end;gap:28px;flex-wrap:wrap}
+.hero-row p{max-width:480px;color:var(--soft);font-size:18px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.fade-up{opacity:0;transform:translateY(20px);animation:fu .9s var(--ease) .5s forwards}
+@keyframes fu{to{opacity:1;transform:none}}
+
+.marquee{border-block:1px solid var(--line);overflow:hidden;padding:18px 0;background:var(--bg-2)}
+.marquee-track{display:flex;width:max-content;animation:mq 30s linear infinite}
+.marquee span{font-family:var(--display);font-size:clamp(16px,2.2vw,26px);font-weight:600;padding:0 26px;white-space:nowrap;color:var(--muted)}
+.marquee span:nth-child(odd){color:var(--fg)}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+section{padding:120px 0}
+@media (max-width:600px){section{padding:80px 0}}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:48px}
+.sec-head h2{font-family:var(--display);font-weight:800;font-size:clamp(34px,5.5vw,72px);line-height:.98;letter-spacing:-.02em}
+.sec-head h2 em{font-style:normal;color:var(--muted)}
+.sec-head p{color:var(--soft);max-width:400px}
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+
+.services{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media (max-width:960px){.services{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.services{grid-template-columns:1fr}}
+.svc{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:30px;display:flex;flex-direction:column;gap:14px;min-height:230px;transition:transform .5s var(--ease),border-color .4s,background .4s,color .4s}
+.svc:hover{transform:translateY(-6px);border-color:var(--line-2)}
+.svc .n{font-family:var(--display);font-size:13px;color:var(--muted)}
+.svc h3{font-family:var(--display);font-size:21px;font-weight:600;line-height:1.2}
+.svc p{color:var(--soft);font-size:15px}
+.svc.inv{background:var(--white);color:var(--black);border-color:var(--white)}
+.svc.inv p,.svc.inv .n{color:#555}
+
+.feature{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:center}
+@media (max-width:900px){.feature{grid-template-columns:1fr}}
+.big-card{background:var(--white);color:var(--black);border-radius:32px;padding:clamp(32px,5vw,64px);position:relative;overflow:hidden}
+.big-card h2{font-family:var(--display);font-weight:800;font-size:clamp(30px,4.4vw,56px);line-height:1}
+.big-card p{color:#444;margin-top:20px;font-size:17px;max-width:460px}
+.big-card .bg{position:absolute;right:-4%;bottom:-18%;font-family:var(--display);font-weight:800;font-size:clamp(120px,18vw,260px);color:transparent;-webkit-text-stroke:1px #d6d6d6;pointer-events:none;line-height:1}
+.points{display:flex;flex-direction:column}
+.pt{display:flex;gap:20px;padding:24px 0;border-bottom:1px solid var(--line)}
+.pt:first-child{border-top:1px solid var(--line)}
+.pt .ic{flex:none;width:48px;height:48px;border-radius:50%;border:1px solid var(--line-2);display:grid;place-items:center;font-family:var(--display);font-size:13px}
+.pt b{display:block;font-size:18px;margin-bottom:4px}
+.pt span{color:var(--soft);font-size:15px}
+
+.offer{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.of{border:1px solid var(--line);border-radius:16px;padding:22px 24px;display:flex;gap:14px;align-items:flex-start;font-weight:600;transition:border-color .3s,background .3s}
+.of:hover{border-color:var(--white);background:var(--bg-2)}
+.of::before{content:"✓";flex:none;width:22px;height:22px;border-radius:50%;background:var(--white);color:var(--black);font-size:12px;font-weight:800;display:grid;place-items:center;margin-top:1px}
+
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;counter-reset:s}
+@media (max-width:960px){.steps{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.steps{grid-template-columns:1fr}}
+.step{position:relative;padding:28px;border-radius:var(--r);background:var(--card);border:1px solid var(--line)}
+.step::before{counter-increment:s;content:"0" counter(s);font-family:var(--display);font-weight:800;font-size:44px;line-height:1;display:block;margin-bottom:18px;color:transparent;-webkit-text-stroke:1px var(--soft)}
+.step b{display:block;font-size:18px;margin-bottom:6px}
+.step span{color:var(--soft);font-size:15px}
+.step .bar{position:absolute;left:28px;right:28px;bottom:0;height:2px;background:var(--white);transform:scaleX(0);transform-origin:left;transition:transform 1.2s var(--ease)}
+.reveal.in .step .bar{transform:scaleX(1)}
+
+.band{background:var(--white);color:var(--black);border-radius:32px;padding:clamp(40px,7vw,96px);position:relative;overflow:hidden}
+.band h2{font-family:var(--display);font-weight:800;font-size:clamp(32px,5.5vw,76px);line-height:.98;letter-spacing:-.02em;max-width:900px}
+.band p{max-width:480px;margin:22px 0 34px;color:#444;font-size:18px}
+.band .row{display:flex;gap:12px;flex-wrap:wrap;position:relative}
+.band .btn-o{border-color:#bbb;color:var(--black)}
+.band .btn-o:hover{border-color:var(--black)}
+
+footer{padding:48px 0;border-top:1px solid var(--line);margin-top:120px;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+footer a:hover{color:var(--fg)}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<header id="hdr">
+  <div class="wrap nav">
+    <a href="index.html" class="logo" data-page>ADL <span>AUTO</span></a>
+    <nav class="links">
+      <a href="#services">Услуги</a>
+      <a href="#why">Без банков</a>
+      <a href="#how">Как это работает</a>
+    </nav>
+    <a class="btn btn-w" href="index.html#start" data-page>Оставить заявку</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero" style="padding-bottom:56px">
+    <div class="wrap">
+      <div class="eyebrow fade-up" style="animation-delay:.35s">ADL AUTO · Астана</div>
+      <h1><span class="ln"><span>Автомобили</span></span><span class="ln"><span>в рассрочку</span></span><span class="ln"><span>без банков</span></span></h1>
+      <div class="hero-row fade-up">
+        <p>Помогаем купить автомобиль на понятных условиях и продать свой — даже с действующим кредитом. Сделка оформляется медиативным договором с юристом.</p>
+        <div class="cta">
+          <a class="btn btn-w" href="index.html#start" data-page>Оценить мой автомобиль <span class="a">→</span></a>
+          <a class="btn btn-o" href="#services">Услуги</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track" id="mq">
+      <span>БЕЗ БАНКОВ</span><span>—</span><span>РАССРОЧКА</span><span>—</span><span>ВЫКУП АВТО</span><span>—</span><span>МЕДИАТИВНЫЙ ДОГОВОР</span><span>—</span><span>ЮРИСТ</span><span>—</span>
+    </div>
+  </div>
+
+  <section id="services">
+    <div class="wrap">
+      <div class="sec-head reveal"><h2>Чем мы<br><em>занимаемся</em></h2><p>Сопровождаем и покупателя, и продавца — от подбора до подписания договора.</p></div>
+      <div class="services">
+        <article class="svc inv reveal"><span class="n">01</span><h3>Продажа автомобилей в рассрочку</h3><p>Приобретите автомобиль без оформления банковского кредита.</p></article>
+        <article class="svc reveal" style="transition-delay:.06s"><span class="n">02</span><h3>Выкуп и реализация</h3><p>Помогаем владельцам найти покупателей на их автомобили.</p></article>
+        <article class="svc reveal" style="transition-delay:.12s"><span class="n">03</span><h3>Оформление сделок</h3><p>Все условия покупки и продажи фиксируются в официальном медиативном договоре, который готовит юрист.</p></article>
+        <article class="svc reveal"><span class="n">04</span><h3>Подбор автомобиля</h3><p>Подберём подходящий автомобиль с учётом вашего бюджета и возможностей.</p></article>
+        <article class="svc reveal" style="transition-delay:.06s"><span class="n">05</span><h3>Сопровождение сделки</h3><p>Консультируем обе стороны: объясняем условия, первоначальный взнос и ежемесячные платежи.</p></article>
+        <article class="svc reveal" style="transition-delay:.12s"><span class="n">06</span><h3>Авто с кредитом</h3><p>Работаем с автомобилями, по которым есть действующие кредитные обязательства.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="why" style="padding-top:0">
+    <div class="wrap feature">
+      <div class="big-card reveal">
+        <div class="bg" aria-hidden="true">0%</div>
+        <h2>Без банковского кредитования</h2>
+        <p>Покупателю не нужно оформлять новый банковский кредит. Сделка оформляется между сторонами посредством медиативного договора с юридическим сопровождением.</p>
+      </div>
+      <div class="points reveal" style="transition-delay:.1s">
+        <div class="pt"><div class="ic">01</div><div><b>Доступнее</b><span>Покупка с первоначальным взносом и выплатой частями.</span></div></div>
+        <div class="pt"><div class="ic">02</div><div><b>Удобнее</b><span>Без походов в банк — условия обсуждаются напрямую.</span></div></div>
+        <div class="pt"><div class="ic">03</div><div><b>Безопаснее</b><span>Договор готовит юрист, условия зафиксированы для обеих сторон.</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="offer" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head reveal"><h2>Что мы<br><em>предлагаем</em></h2></div>
+      <div class="offer reveal">
+        <div class="of">Легковые автомобили различных марок и моделей</div>
+        <div class="of">Автомобили с действующими кредитными обязательствами</div>
+        <div class="of">Покупка автомобилей с первоначальным взносом</div>
+        <div class="of">Продажа автомобилей с дальнейшей выплатой частями</div>
+        <div class="of">Юридическое сопровождение оформления сделки</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head reveal"><h2>Как это<br><em>работает</em></h2><p>Четыре шага от заявки до сделки.</p></div>
+      <div class="steps reveal">
+        <div class="step"><b>Заявка</b><span>Расскажите об автомобиле: марка, год, пробег, кредит и желаемая сумма.</span><i class="bar"></i></div>
+        <div class="step"><b>Консультация</b><span>Менеджер свяжется с вами и объяснит условия, взнос и платежи.</span><i class="bar" style="transition-delay:.2s"></i></div>
+        <div class="step"><b>Договор</b><span>Юрист готовит официальный медиативный договор для обеих сторон.</span><i class="bar" style="transition-delay:.4s"></i></div>
+        <div class="step"><b>Сделка</b><span>Подписываем договор и сопровождаем дальнейшие выплаты.</span><i class="bar" style="transition-delay:.6s"></i></div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="band reveal">
+        <h2>Узнайте, сколько можно получить за ваш автомобиль</h2>
+        <p>Заполните короткую заявку — это займёт около двух минут.</p>
+        <div class="row">
+          <a class="btn btn-b" href="index.html#start" data-page>Оставить заявку <span class="a">→</span></a>
+          <a class="btn btn-o" id="ig" target="_blank" rel="noopener">Instagram</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="index.html" data-page class="logo" style="color:var(--fg)">ADL <span>AUTO</span></a>
+    <span>Продажа и выкуп автомобилей в рассрочку без банков · Астана</span>
+    <a id="ig2" target="_blank" rel="noopener"></a>
+  </div>
+</footer>
+
+<script src="config.js"></script>
+<script>
+(() => {
+  const $ = s => document.querySelector(s);
+  const ig = (window.ADL_CONFIG || {}).instagram;
+  [$('#ig'), $('#ig2')].forEach((a, i) => {
+    if (!ig) { a.remove(); return; }
+    a.href = 'https://instagram.com/' + ig;
+    if (i === 1) a.textContent = '@' + ig;
+  });
+
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .15 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  const hdr = $('#hdr');
+  const onScroll = () => hdr.classList.toggle('scrolled', scrollY > 20);
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  const mq = $('#mq'); mq.innerHTML += mq.innerHTML;
+
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[data-page]'); if (!a || e.ctrlKey || e.metaKey) return;
+    e.preventDefault(); document.body.classList.add('leaving');
+    setTimeout(() => { location.href = a.getAttribute('href'); }, 380);
+  });
+  addEventListener('pageshow', () => document.body.classList.remove('leaving'));
+})();
+</script>
+</body>
+</html>
