@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Калькулятор оценки авто и рассрочки онлайн | ADL AUTO Астана</title>
+<meta name="description" content="Онлайн-оценка автомобиля по марке, году, пробегу и состоянию кузова. Сколько вы получите на руки за кредитное авто и какой будет ежемесячный платёж в рассрочку без банка. ADL AUTO, Астана.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://almadikabidenovo6-ops.github.io/adl-auto/calc.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#000000">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:site_name" content="ADL AUTO">
+<meta property="og:title" content="Калькулятор оценки авто и рассрочки | ADL AUTO">
+<meta property="og:description" content="Оценка авто за минуту, выплата на руки за кредитную машину и платёж в рассрочку без банка.">
+<meta property="og:url" content="https://almadikabidenovo6-ops.github.io/adl-auto/calc.html">
+<meta property="og:image" content="https://almadikabidenovo6-ops.github.io/adl-auto/assets/process-poster.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;600;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#000; --bg-2:#0d0d0d; --card:#111; --line:#232323; --line-2:#363636;
+  --muted:#7d7d7d; --soft:#b5b5b5; --fg:#f5f5f5; --white:#fff; --black:#000; --good:#7be0a0;
+  --ease:cubic-bezier(.22,.8,.2,1);
+  --display:'Unbounded',system-ui,sans-serif; --body:'Manrope',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:inherit;text-decoration:none}
+
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:22px 24px;max-width:1100px;margin:0 auto}
+.logo{font-family:var(--display);font-weight:800;letter-spacing:.06em;font-size:15px}
+.logo span{color:var(--muted);font-weight:300}
+.top-r{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.pill{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--soft);padding:8px 14px;border:1px solid var(--line-2);border-radius:99px;transition:border-color .3s,color .3s}
+.pill:hover{border-color:var(--white);color:var(--fg)}
+
+main{max-width:1100px;margin:0 auto;padding:32px 24px 80px}
+.kicker{font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(28px,4.6vw,54px);line-height:1.08;letter-spacing:-.01em;margin-bottom:12px;max-width:860px}
+.lead{color:var(--soft);max-width:640px;margin-bottom:32px}
+
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px}
+.tab{padding:12px 20px;border-radius:99px;border:1px solid var(--line-2);font-weight:700;font-size:15px;transition:all .3s var(--ease)}
+.tab:hover{border-color:var(--white)}
+.tab.sel{background:var(--white);color:var(--black);border-color:var(--white)}
+
+.layout{display:grid;grid-template-columns:1.1fr .9fr;gap:20px;align-items:start}
+@media (max-width:900px){.layout{grid-template-columns:1fr}}
+.card{border:1px solid var(--line);border-radius:22px;background:var(--card);padding:26px}
+.card h2{font-family:var(--display);font-weight:600;font-size:16px;margin-bottom:18px;letter-spacing:.02em}
+.card + .card{margin-top:16px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px}
+.grid .full{grid-column:1/-1}
+@media (max-width:600px){.grid{grid-template-columns:1fr}main{padding:24px 16px 64px}.top{padding:16px}.card{padding:20px}}
+.field{display:flex;flex-direction:column;gap:7px}
+.field label{font-size:13px;color:var(--soft);font-weight:600}
+.field label em{font-style:normal;color:var(--muted);font-weight:400}
+.inp{position:relative}
+.inp input,.inp select{width:100%;background:var(--bg-2);border:1px solid var(--line-2);border-radius:14px;padding:15px 18px;color:var(--fg);font:inherit;font-size:16px;outline:none;transition:border-color .3s;-webkit-appearance:none;appearance:none}
+.inp select{background-image:linear-gradient(45deg,transparent 50%,#999 50%),linear-gradient(135deg,#999 50%,transparent 50%);background-position:calc(100% - 22px) 50%,calc(100% - 16px) 50%;background-size:6px 6px;background-repeat:no-repeat;padding-right:44px}
+.inp input:focus,.inp select:focus{border-color:var(--white)}
+.inp .u{position:absolute;right:18px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none;font-size:15px}
+.inp.has-u input{padding-right:52px}
+.hint{font-size:12px;color:var(--muted)}
+
+.bodies{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.bd{text-align:left;padding:14px;border:1px solid var(--line-2);border-radius:14px;transition:all .3s var(--ease)}
+.bd:hover{border-color:var(--white)}
+.bd b{display:block;font-size:15px}
+.bd span{display:block;font-size:12px;color:var(--muted);margin-top:2px;line-height:1.35}
+.bd.sel{background:var(--white);color:var(--black);border-color:var(--white)}
+.bd.sel span{color:#555}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:10px 16px;border-radius:99px;border:1px solid var(--line-2);font-weight:600;font-size:14px;transition:all .3s var(--ease)}
+.chip:hover{border-color:var(--white)}
+.chip.sel{background:var(--white);color:var(--black);border-color:var(--white)}
+input[type=range]{width:100%;accent-color:#fff}
+
+/* results */
+.res{position:sticky;top:16px}
+.big{font-family:var(--display);font-weight:800;font-size:clamp(24px,3.2vw,36px);line-height:1.15;letter-spacing:-.01em}
+.big .n{white-space:nowrap}
+.big small{font-size:.5em;font-weight:300;color:var(--soft)}
+.rlabel{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.block{padding:18px 0;border-bottom:1px solid var(--line)}
+.block:first-child{padding-top:0}
+.block:last-of-type{border:0}
+.rows div{display:flex;justify-content:space-between;gap:16px;padding:7px 0;font-size:14px}
+.rows span{color:var(--muted)}
+.rows b{text-align:right}
+.bar{height:8px;border-radius:8px;background:var(--line);overflow:hidden;margin:12px 0 6px;position:relative}
+.bar i{position:absolute;top:0;bottom:0;background:var(--white);border-radius:8px;transition:left .5s var(--ease),width .5s var(--ease)}
+.note{font-size:13px;color:var(--soft);background:var(--bg-2);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:14px}
+.note b{color:var(--fg)}
+.plus{color:var(--good)}
+.empty{color:var(--muted);font-size:15px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 24px;border-radius:99px;font-weight:700;font-size:15px;transition:transform .3s var(--ease),background .3s,border-color .3s;width:100%;margin-top:18px}
+.btn:active{transform:scale(.97)}
+.btn-w{background:var(--white);color:var(--black)}
+.btn-w:hover{background:#dcdcdc}
+.btn-o{border:1px solid var(--line-2);margin-top:10px}
+.btn-o:hover{border-color:var(--white)}
+.legal{font-size:12px;color:var(--muted);margin-top:14px}
+[hidden]{display:none!important}
+.flash{animation:flash .5s var(--ease)}
+@keyframes flash{from{opacity:.3;transform:translateY(4px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="top">
+  <a href="index.html" class="logo">ADL <span>AUTO</span></a>
+  <div class="top-r">
+    <a class="pill" href="index.html">Заявка</a>
+    <a class="pill" href="about.html">О компании</a>
+  </div>
+</div>
+
+<main>
+  <div class="kicker">Калькулятор · онлайн за 1 минуту</div>
+  <h1>Сколько стоит ваш автомобиль</h1>
+  <p class="lead">Оценка по марке, году, пробегу и состоянию кузова. Для кредитных машин покажем, сколько вы получите на руки, а для покупателей — какой будет платёж в рассрочку без банка.</p>
+
+  <div class="tabs" role="tablist">
+    <button class="tab sel" data-mode="credit" role="tab">Сдать авто в кредите</button>
+    <button class="tab" data-mode="clean" role="tab">Оценить авто без кредита</button>
+    <button class="tab" data-mode="buy" role="tab">Купить в рассрочку</button>
+  </div>
+
+  <div class="layout">
+    <div>
+      <div class="card" id="carCard">
+        <h2>Автомобиль</h2>
+        <div class="grid">
+          <div class="field"><label for="brand">Марка</label><div class="inp"><select id="brand"></select></div></div>
+          <div class="field"><label for="model">Модель</label><div class="inp"><select id="model"></select></div></div>
+          <div class="field"><label for="year">Год выпуска</label><div class="inp"><select id="year"></select></div></div>
+          <div class="field"><label for="km">Пробег</label><div class="inp has-u"><input id="km" inputmode="numeric" data-money placeholder="85 000"><span class="u">км</span></div></div>
+          <div class="field full"><label>Состояние кузова</label><div class="bodies" id="bodies"></div></div>
+        </div>
+      </div>
+
+      <div class="card" id="loanCard">
+        <h2>Кредит</h2>
+        <div class="grid">
+          <div class="field"><label for="payoff">Остаток долга <em>— сумма досрочного погашения</em></label><div class="inp has-u"><input id="payoff" inputmode="numeric" data-money placeholder="6 000 000"><span class="u">₸</span></div></div>
+          <div class="field"><label for="monthly">Платёж в месяц</label><div class="inp has-u"><input id="monthly" inputmode="numeric" data-money placeholder="250 000"><span class="u">₸</span></div></div>
+          <div class="field"><label for="left">Осталось месяцев <em>— если знаете</em></label><div class="inp"><input id="left" inputmode="numeric" placeholder="36"></div></div>
+          <div class="field"><label for="overdue">Есть просрочки?</label><div class="inp"><select id="overdue"><option value="no">Нет</option><option value="1">1 месяц</option><option value="2">2–3 месяца</option><option value="3">Больше 3 месяцев</option></select></div></div>
+        </div>
+      </div>
+
+      <div class="card" id="buyCard" hidden>
+        <h2>Рассрочка</h2>
+        <div class="grid">
+          <div class="field full"><label for="price">Цена автомобиля</label><div class="inp has-u"><input id="price" inputmode="numeric" data-money placeholder="9 000 000"><span class="u">₸</span></div><span class="hint" id="priceHint">Можно взять из оценки слева или вписать цену машины, которая понравилась.</span></div>
+          <div class="field full"><label for="down">Первоначальный взнос: <b id="downVal"></b></label><input type="range" id="down" min="0" max="100" step="1"><span class="hint" id="downHint"></span></div>
+          <div class="field full"><label>Срок</label><div class="chips" id="terms"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <aside class="card res" id="res" aria-live="polite"></aside>
+  </div>
+</main>
+
+<script src="config.js"></script>
+<script src="prices.js"></script>
+<script>
+(() => {
+  const P = window.ADL_PRICES, R = P.rules;
+  const $ = s => document.querySelector(s);
+  const fmt = n => Math.round(n).toLocaleString('ru-RU').replace(/ /g, ' ');
+  const num = v => Number(String(v || '').replace(/\D/g, '')) || 0;
+  const round = (n, step = 50000) => Math.round(n / step) * step;
+  const money = (n, step = 50000) => fmt(round(n, step)) + ' ₸';
+  const NOW = new Date().getFullYear();
+  const OTHER = 'Другая модель';
+
+  const S = { mode: 'credit', body: 'good', term: 24, downShare: P.installment.defaultDownShare };
+
+  /* ---------- поля ---------- */
+  const brands = Object.keys(P.brandDefault);
+  $('#brand').innerHTML = '<option value="">Выберите марку</option>' + brands.map(b => `<option>${b}</option>`).join('');
+  $('#year').innerHTML = '<option value="">Год</option>' + Array.from({ length: 27 }, (_, i) => NOW - i).map(y => `<option>${y}</option>`).join('');
+  const fillModels = () => {
+    const m = Object.keys(P.models[$('#brand').value] || {});
+    $('#model').innerHTML = $('#brand').value ? m.map(x => `<option>${x}</option>`).join('') + `<option>${OTHER}</option>` : '<option value="">Сначала марку</option>';
+  };
+  fillModels();
+  $('#bodies').innerHTML = P.body.map(([k, t, d]) => `<button class="bd ${k === S.body ? 'sel' : ''}" data-body="${k}"><b>${t}</b><span>${d}</span></button>`).join('');
+  $('#terms').innerHTML = P.installment.terms.map(t => `<button class="chip ${t === S.term ? 'sel' : ''}" data-term="${t}">${t} мес</button>`).join('');
+
+  document.querySelectorAll('[data-money]').forEach(el => el.addEventListener('input', () => {
+    const v = num(el.value); el.value = v ? fmt(v) : '';
+  }));
+
+  /* ---------- расчёт оценки ---------- */
+  function valuation() {
+    const brand = $('#brand').value, model = $('#model').value, year = +$('#year').value, km = num($('#km').value);
+    if (!brand || !year) return null;
+    const ref = (P.models[brand] || {})[model] || P.brandDefault[brand];
+    const [refYear, refPrice] = ref;
+    const d = year - refYear;
+    let k = d >= 0 ? Math.pow(1 + R.yearUp, d) : Math.max(R.floor, Math.pow(1 - R.yearDown, -d));
+    const age = Math.max(1, NOW - year);
+    let kmAdj = 0;
+    if (km) {
+      const steps = (km - age * R.kmPerYear) / R.kmStep;
+      kmAdj = steps > 0 ? -steps * R.kmOver : -steps * R.kmUnder;
+      kmAdj = Math.max(-R.kmCap, Math.min(R.kmCap, kmAdj));
+    }
+    const bodyK = (P.body.find(b => b[0] === S.body) || [, , , 1])[3];
+    const mid = refPrice * k * (1 + kmAdj) * bodyK;
+    return { mid, low: mid * (1 - R.spread), high: mid * (1 + R.spread), kmAdj, bodyK, brand, model, year, km, exact: model !== OTHER && !!(P.models[brand] || {})[model] };
+  }
+
+  /* ---------- выплата за кредитное авто ---------- */
+  function payout(v) {
+    const p = P.payout, payoff = num($('#payoff').value);
+    const clamp = x => Math.max(p.min, Math.min(p.max, x));
+    let low = clamp(v.mid * p.shareLow), high = clamp(v.mid * p.shareHigh);
+    if (high - low < 300000) { high = Math.min(p.max, low + 300000); low = Math.min(low, high - 300000); }
+    const equity = v.mid - payoff;
+    let limited = false;
+    if (payoff && equity * p.equityCap < high) {
+      limited = true;
+      high = Math.max(0, equity * p.equityCap);
+      low = Math.min(low, high * 0.75);
+    }
+    return { low, high, equity, payoff, limited };
+  }
+
+  /* ---------- рассрочка ---------- */
+  function installment(price) {
+    const down = price * S.downShare, rest = price - down;
+    const total = rest * (1 + P.installment.yearMarkup * S.term / 12);
+    return { down, rest, monthly: total / S.term, over: total - rest };
+  }
+
+  /* ---------- вывод ---------- */
+  const carLine = v => `${v.brand} ${v.model && v.model !== OTHER ? v.model : ''}, ${v.year}${v.km ? ', ' + fmt(v.km) + ' км' : ''}`;
+  const bodyName = () => P.body.find(b => b[0] === S.body)[1];
+  let last = '';
+
+  function render() {
+    const v = valuation();
+    const box = $('#res');
+    let html = '', msg = '';
+
+    if (S.mode === 'buy') {
+      if (v && !num($('#price').value) && document.activeElement !== $('#price')) $('#price').value = fmt(round(v.mid));
+      const price = num($('#price').value);
+      const minShare = P.installment.minDownShare;
+      $('#down').min = Math.round(minShare * 100); $('#down').max = 70; $('#down').value = Math.round(S.downShare * 100);
+      if (!price) {
+        box.innerHTML = `<div class="rlabel">Платёж в месяц</div><p class="empty">Укажите цену автомобиля или заполните данные машины слева.</p>`;
+        $('#downVal').textContent = Math.round(S.downShare * 100) + '%';
+        return;
+      }
+      const ins = installment(price);
+      $('#downVal').textContent = `${money(ins.down)} (${Math.round(S.downShare * 100)}%)`;
+      $('#downHint').textContent = `Минимальный взнос — ${Math.round(minShare * 100)}% от цены, это ${money(price * minShare)}.`;
+      html = `
+        <div class="block"><div class="rlabel">Платёж в месяц</div><div class="big">≈ ${money(ins.monthly, 1000)}</div>
+          <div class="hint">на ${S.term} мес, без банка и проверки кредитной истории</div></div>
+        <div class="block rows">
+          <div><span>Цена авто</span><b>${money(price)}</b></div>
+          <div><span>Первоначальный взнос</span><b>${money(ins.down)}</b></div>
+          <div><span>Сумма в рассрочку</span><b>${money(ins.rest)}</b></div>
+          <div><span>Удорожание за срок</span><b>${money(ins.over)}</b></div>
+          <div><span>Итого вы заплатите</span><b>${money(ins.down + ins.rest + ins.over)}</b></div>
+        </div>
+        <div class="note">Банк отказал в кредите? Мы оформляем сделку по <b>медиативному договору с юристом</b> — без банков и скрытых комиссий.</div>`;
+      msg = `Здравствуйте! Хочу купить авто в рассрочку.\nЦена: ${money(price)}\nВзнос: ${money(ins.down)}\nСрок: ${S.term} мес\nПлатёж по калькулятору: ≈ ${money(ins.monthly, 1000)}`;
+    } else if (!v) {
+      html = `<div class="rlabel">Оценка автомобиля</div><p class="empty">Выберите марку и год выпуска — оценка появится сразу.</p>`;
+    } else {
+      const span = v.high - v.low || 1;
+      html = `
+        <div class="block"><div class="rlabel">Рыночная оценка</div>
+          <div class="big"><span class="n">${fmt(round(v.low, 100000))} –</span> <span class="n">${fmt(round(v.high, 100000))} <small>₸</small></span></div>
+          <div class="hint">${carLine(v)} · кузов: ${bodyName().toLowerCase()}${v.exact ? '' : ' · по средним ценам марки'}</div>
+          <div class="rows" style="margin-top:10px">
+            ${v.km ? `<div><span>Поправка за пробег</span><b>${v.kmAdj >= 0 ? '+' : ''}${(v.kmAdj * 100).toFixed(1)}%</b></div>` : ''}
+            <div><span>Поправка за кузов</span><b>${v.bodyK >= 1 ? '+' : ''}${((v.bodyK - 1) * 100).toFixed(0)}%</b></div>
+          </div></div>`;
+      msg = `Здравствуйте! Посчитал на калькуляторе.\nАвто: ${carLine(v)}\nКузов: ${bodyName()}\nОценка: ${fmt(round(v.low, 100000))} – ${fmt(round(v.high, 100000))} ₸`;
+
+      if (S.mode === 'credit') {
+        const p = payout(v), monthly = num($('#monthly').value), left = num($('#left').value);
+        const overdue = $('#overdue').value;
+        if (p.limited && p.high < 300000) {
+          html += `<div class="block"><div class="rlabel">На руки</div><div class="big" style="font-size:22px">Рассчитаем индивидуально</div>
+            <div class="note">Остаток по кредиту (${money(p.payoff)}) почти равен стоимости машины. Мы всё равно можем помочь закрыть долг без просрочек и штрафов — менеджер предложит вариант.</div></div>`;
+          msg += `\nОстаток долга: ${money(p.payoff)}\nНа руки: индивидуально`;
+        } else {
+          html += `<div class="block"><div class="rlabel">Вы получите на руки</div>
+            <div class="big"><span class="n">${fmt(round(p.low))} –</span> <span class="n">${fmt(round(p.high))} <small>₸</small></span></div>
+            <div class="hint">первоначальный взнос, который ADL AUTO выплачивает вам за автомобиль</div></div>`;
+          msg += `\nОстаток долга: ${p.payoff ? money(p.payoff) : 'не указан'}\nНа руки по калькулятору: ${fmt(round(p.low))} – ${fmt(round(p.high))} ₸`;
+        }
+        const rows = [];
+        if (monthly) rows.push(`<div><span>Ваш платёж сейчас</span><b>${money(monthly, 1000)} / мес</b></div>`);
+        if (monthly && left) rows.push(`<div><span>Осталось бы выплатить</span><b>${money(monthly * left, 1000)}</b></div>`);
+        if (monthly) rows.push(`<div><span>После передачи авто</span><b class="plus">0 ₸ / мес</b></div>`);
+        html += `<div class="block">
+          <div class="rlabel">Ваша выгода</div>
+          ${rows.length ? `<div class="rows">${rows.join('')}</div>` : ''}
+          <div class="note">Вместо просрочек, пени и испорченной кредитной истории — вы <b>передаёте авто ADL AUTO, получаете деньги на руки</b>, а дальнейшие платежи берёт на себя новый покупатель. Всё по договору с юристом.${overdue !== 'no' ? '<br><br><b>Есть просрочки — лучше не тянуть:</b> каждый месяц добавляет пени и снижает сумму на руки.' : ''}</div>
+        </div>`;
+        if (monthly) msg += `\nПлатёж по кредиту: ${money(monthly, 1000)}/мес${left ? ', осталось ' + left + ' мес' : ''}`;
+        if (overdue !== 'no') msg += `\nПросрочки: ${$('#overdue').selectedOptions[0].text}`;
+      } else {
+        html += `<div class="block"><div class="note">Это рыночный ориентир. Точную цену выкупа менеджер назовёт после осмотра — обычно в течение дня.</div></div>`;
+      }
+    }
+
+    html += `<button class="btn btn-w" id="send" ${msg ? '' : 'disabled style="opacity:.4;cursor:default"'}>Отправить расчёт менеджеру →</button>
+      ${S.mode === 'buy' ? '' : '<a class="btn btn-o" href="index.html">Оставить полную заявку с фото</a>'}
+      <p class="legal">Расчёт примерный и не является офертой. Итоговая сумма зависит от осмотра, документов и условий кредита.</p>`;
+    if (html !== last) { box.innerHTML = html; last = html; }
+    const btn = $('#send');
+    if (btn && msg) btn.onclick = () => window.adlSendWhatsApp && window.adlSendWhatsApp(msg);
+  }
+
+  /* ---------- события ---------- */
+  document.addEventListener('click', e => {
+    const t = e.target.closest('[data-mode],[data-body],[data-term]');
+    if (!t) return;
+    if (t.dataset.mode) {
+      S.mode = t.dataset.mode;
+      document.querySelectorAll('.tab').forEach(x => x.classList.toggle('sel', x === t));
+      $('#loanCard').hidden = S.mode !== 'credit';
+      $('#buyCard').hidden = S.mode !== 'buy';
+      $('#res').classList.remove('flash'); void $('#res').offsetWidth; $('#res').classList.add('flash');
+      history.replaceState(null, '', '#' + S.mode);
+    }
+    if (t.dataset.body) { S.body = t.dataset.body; document.querySelectorAll('.bd').forEach(x => x.classList.toggle('sel', x === t)); }
+    if (t.dataset.term) { S.term = +t.dataset.term; document.querySelectorAll('[data-term]').forEach(x => x.classList.toggle('sel', x === t)); }
+    render();
+  });
+  $('#brand').addEventListener('change', () => { fillModels(); render(); });
+  $('#down').addEventListener('input', e => { S.downShare = e.target.value / 100; render(); });
+  document.addEventListener('input', render);
+  document.addEventListener('change', render);
+
+  const start = location.hash.slice(1);
+  if (['credit', 'clean', 'buy'].includes(start)) document.querySelector(`[data-mode="${start}"]`).click();
+  else render();
+})();
+</script>
+</body>
+</html>
