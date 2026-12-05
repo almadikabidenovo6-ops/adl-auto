@@ -1,0 +1,15 @@
+name = "adl-auto-chat"
+main = "src/index.ts"
+compatibility_date = "2026-11-01"
+compatibility_flags = ["nodejs_compat"]
+
+[vars]
+# С какого сайта разрешены запросы (адрес GitHub Pages или свой домен). "*" — с любого.
+ALLOWED_ORIGIN = "https://adlauto.kz,https://www.adlauto.kz"
+# Модель Claude. Для экономии можно поставить "claude-haiku-5-5".
+MODEL = "claude-opus-5-5"
+
+# Секреты задаются командами (не пишите их в этот файл):
+#   npx wrangler secret put ANTHROPIC_API_KEY
+#   npx wrangler secret put TELEGRAM_BOT_TOKEN
+#   npx wrangler secret put TELEGRAM_CHAT_ID
