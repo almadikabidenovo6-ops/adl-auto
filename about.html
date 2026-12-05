@@ -74,6 +74,9 @@ section{padding:120px 0}
 .sec-head p{color:var(--soft);max-width:400px}
 .reveal{opacity:0;transform:translateY(40px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
 .reveal.in{opacity:1;transform:none}
+.film{position:relative;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:#000;aspect-ratio:16/9}
+.film video{display:block;width:100%;height:100%;object-fit:cover}
+.film-ctl{position:absolute;right:16px;bottom:16px;padding:8px 14px;border-radius:99px;background:rgba(0,0,0,.6);border:1px solid var(--line-2);color:#fff;font-size:13px;backdrop-filter:blur(8px)}
 
 .services{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 @media (max-width:960px){.services{grid-template-columns:1fr 1fr}}
@@ -137,6 +140,7 @@ footer a:hover{color:var(--fg)}
   <div class="wrap nav">
     <a href="index.html" class="logo" data-page>ADL <span>AUTO</span></a>
     <nav class="links">
+      <a href="#process">Видео</a>
       <a href="#services">Услуги</a>
       <a href="#why">Без банков</a>
       <a href="#how">Как это работает</a>
@@ -165,6 +169,16 @@ footer a:hover{color:var(--fg)}
       <span>БЕЗ БАНКОВ</span><span>—</span><span>РАССРОЧКА</span><span>—</span><span>ВЫКУП АВТО</span><span>—</span><span>МЕДИАТИВНЫЙ ДОГОВОР</span><span>—</span><span>ЮРИСТ</span><span>—</span>
     </div>
   </div>
+
+  <section id="process" style="padding-bottom:0">
+    <div class="wrap">
+      <div class="sec-head reveal"><h2>Как проходит<br><em>сделка</em></h2><p>15 секунд: от клиента, которому тяжело платить кредит, до договора, где в плюсе обе стороны.</p></div>
+      <div class="film reveal">
+        <video id="film" src="assets/process.mp4" poster="assets/process-poster.jpg" muted loop playsinline preload="metadata" aria-label="Видео: как проходит сделка в ADL AUTO"></video>
+        <button class="film-ctl" id="filmBtn" type="button">❚❚ Пауза</button>
+      </div>
+    </div>
+  </section>
 
   <section id="services">
     <div class="wrap">
@@ -261,6 +275,13 @@ footer a:hover{color:var(--fg)}
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
   const mq = $('#mq'); mq.innerHTML += mq.innerHTML;
+
+  // видео: играет, когда видно на экране
+  const film = $('#film'), fb = $('#filmBtn'); let userPaused = false;
+  const sync = () => { fb.textContent = film.paused ? '▶ Смотреть' : '❚❚ Пауза'; };
+  film.addEventListener('play', sync); film.addEventListener('pause', sync);
+  fb.addEventListener('click', () => { if (film.paused) { userPaused = false; film.play(); } else { userPaused = true; film.pause(); } });
+  new IntersectionObserver(([e]) => { if (e.isIntersecting && !userPaused) film.play().catch(sync); else if (!e.isIntersecting) film.pause(); }, { threshold: .4 }).observe(film);
 
   document.addEventListener('click', e => {
     const a = e.target.closest('a[data-page]'); if (!a || e.ctrlKey || e.metaKey) return;
