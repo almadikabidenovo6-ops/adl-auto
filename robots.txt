@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /video/
 
-Sitemap: https://almadikabidenovo6-ops.github.io/adl-auto/sitemap.xml
+Sitemap: https://adlauto.kz/sitemap.xml
