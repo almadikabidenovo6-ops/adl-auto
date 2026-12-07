@@ -4,7 +4,7 @@
   Только цифры, с кодом страны, без "+" и пробелов. Пример: 77001234567
 */
 window.ADL_CONFIG = {
-  whatsapp: '77018437418',
+  whatsapp: '77012652039',
   instagram: 'adl.arenda_astana'
 };
 
