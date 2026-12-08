@@ -5,7 +5,10 @@
 */
 window.ADL_CONFIG = {
   whatsapp: '77012652039',
-  instagram: 'adl.arenda_astana'
+  instagram: 'adl.arenda_astana',
+  // Адрес сервера ИИ-чата (Cloudflare Worker), например 'https://adl-auto-chat.<имя>.workers.dev'.
+  // Пока пусто — чат работает по готовому сценарию вопросов без ИИ.
+  chatApi: ''
 };
 
 /* Открывает WhatsApp с готовым текстом заявки. Возвращает true, если номер настроен. */
