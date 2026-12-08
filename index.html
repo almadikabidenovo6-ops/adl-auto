@@ -202,7 +202,7 @@ body.started #app{opacity:1}
   const YEARS = Array.from({ length: 32 }, (_, i) => new Date().getFullYear() - i);
 
   const S = { type: null, brand: '', model: '', year: '', mileage: '', monthly: '', monthsLeft: '', payoff: '', downPayment: '',
-    want: '', city: '', name: '', phone: '', comment: '', files: [] };
+    city: '', name: '', phone: '', comment: '', files: [] };
 
   const STEPS = [
     { id: 'type' },
@@ -257,9 +257,8 @@ body.started #app{opacity:1}
         ${field('downPayment', 'Первоначальный взнос при покупке', { unit: '₸', ph: '2 000 000', money: true, mode: 'numeric', opt: true }, 6)}
       </div>` + nav(),
 
-    deal: () => head('Сумма и город', '') +
+    deal: () => head('Из какого вы города?', '') +
       `<div class="grid">
-        ${field('want', 'Какую сумму хотите получить', { unit: '₸', ph: '4 000 000', money: true, mode: 'numeric', full: true }, 3)}
         <div class="field full st" ${stg(4)} data-f="city"><label>Город</label>
           <div class="chips">${CITIES.map(c => `<button class="chip ${S.city === c ? 'sel' : ''}" data-city="${c}">${c}</button>`).join('')}</div>
           <div class="inp" style="margin-top:8px"><input id="f-city" placeholder="Другой город" value="${CITIES.includes(S.city) ? '' : esc(S.city)}" autocomplete="off"></div>
@@ -313,7 +312,7 @@ body.started #app{opacity:1}
     if (S.type === 'credit') r.push(
       ['Ежемесячный платёж', money(S.monthly)], ['Осталось платить', S.monthsLeft ? `${S.monthsLeft} мес` : ''],
       ['Сумма досрочного погашения', money(S.payoff)], ['Первоначальный взнос при покупке', money(S.downPayment)]);
-    r.push(['Хочу получить', money(S.want)], ['Город', S.city], ['Имя', S.name], ['Телефон', S.phone],
+    r.push(['Город', S.city], ['Имя', S.name], ['Телефон', S.phone],
       ['Фото/видео', S.files.length ? `${S.files.length} шт. — отправлю в чате` : ''], ['Комментарий', S.comment]);
     return r.filter(([, v]) => v);
   }
@@ -442,7 +441,7 @@ body.started #app{opacity:1}
   back.onclick = () => { if (hist.length) show(hist.pop(), false); };
 
   function restart() {
-    Object.assign(S, { type: null, brand: '', model: '', year: '', mileage: '', monthly: '', monthsLeft: '', payoff: '', downPayment: '', want: '', city: '', name: '', phone: '', comment: '', files: [] });
+    Object.assign(S, { type: null, brand: '', model: '', year: '', mileage: '', monthly: '', monthsLeft: '', payoff: '', downPayment: '', city: '', name: '', phone: '', comment: '', files: [] });
     hist.length = 0; cur = 'intro';
     document.body.classList.remove('started', 'skip');
     if (location.hash) history.replaceState(null, '', location.pathname);
