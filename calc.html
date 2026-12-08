@@ -231,13 +231,21 @@ details.how summary:hover{color:var(--fg)}
   </section>
 </main>
 
-<script src="config.js"></script>
-<script src="prices.js"></script>
-<script src="analogs.js"></script>
-<script src="valuation.js"></script>
+<script src="config.js?v=20261208"></script>
+<script src="prices.js?v=20261208"></script>
+<script src="analogs.js?v=20261208"></script>
+<script src="valuation.js?v=20261208"></script>
 <script>
 (() => {
-  const P = window.ADL_PRICES, R = P.rules, V = P.valuation;
+  const P = window.ADL_PRICES || {};
+  if (!P.valuation || !window.AutoValue) {
+    // браузер подхватил старую версию файлов из кэша — перезагружаем один раз с обходом кэша
+    if (!sessionStorage.getItem('adlReloaded')) { sessionStorage.setItem('adlReloaded', '1'); location.replace(location.pathname + '?r=' + Date.now() + location.hash); }
+    else document.querySelector('#res').innerHTML = '<p class="empty">Калькулятор обновился. Обновите страницу, чтобы загрузить новую версию.</p>';
+    return;
+  }
+  sessionStorage.removeItem('adlReloaded');
+  const R = P.rules, V = P.valuation;
   const DB = window.ADL_ANALOGS || { rows: [] };
   const ROWS = DB.rows.map(([brand, model, year, km, engine, fuel, gear, drive, city, price]) => ({ brand, model, year, km, engine, fuel, gear, drive, city, price }));
   const $ = s => document.querySelector(s);
