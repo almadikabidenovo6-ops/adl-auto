@@ -51,13 +51,12 @@ const LEAD_TOOL: Anthropic.Beta.BetaTool = {
       months_left: nullable("integer", "Сколько месяцев осталось"),
       debt_left_kzt: nullable("integer", "Остаток долга, тенге"),
       down_payment_kzt: nullable("integer", "Первоначальный взнос при покупке, тенге"),
-      desired_amount_kzt: nullable("integer", "Какую сумму хочет получить, тенге"),
       notes: nullable("string", "Прочее важное из разговора"),
     },
     required: [
       "scenario", "name", "phone", "city", "car", "year", "mileage_km", "body_condition", "bank",
       "monthly_payment_kzt", "months_paid", "months_left", "debt_left_kzt", "down_payment_kzt",
-      "desired_amount_kzt", "notes",
+      "notes",
     ],
     additionalProperties: false,
   },
@@ -69,7 +68,7 @@ const LABELS: Record<string, string> = {
   scenario: "Сценарий", name: "Имя", phone: "Телефон", city: "Город", car: "Авто", year: "Год",
   mileage_km: "Пробег, км", body_condition: "Кузов", bank: "Банк", monthly_payment_kzt: "Платёж, ₸/мес",
   months_paid: "Оплачено, мес", months_left: "Осталось, мес", debt_left_kzt: "Остаток долга, ₸",
-  down_payment_kzt: "Первоначальный взнос, ₸", desired_amount_kzt: "Хочет получить, ₸", notes: "Заметки",
+  down_payment_kzt: "Первоначальный взнос, ₸", notes: "Заметки",
 };
 
 export function leadText(lead: Lead): string {
