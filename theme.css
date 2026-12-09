@@ -83,5 +83,5 @@ details.own summary .plus-ic{border-color:var(--accent);color:var(--accent)}
   .top{gap:8px}
   .top-r{flex-wrap:nowrap;gap:6px}
   .top-r .pill{white-space:nowrap;padding:7px 11px;font-size:12px}
-  .top-r a[href*="#process"]{display:none}
+  .top-r a[href*="#story"]{display:none}
 }
