@@ -1,0 +1,87 @@
+/*
+  ADL AUTO — цветовая тема «Графит + оранжевый».
+  Подключается после стилей страницы и перекрашивает весь сайт.
+  Главный цвет меняется в одном месте: --accent.
+*/
+:root{
+  --accent:#ff6a13;            /* оранжевый */
+  --accent-2:#ff9a3c;          /* светло-оранжевый для градиентов */
+  --accent-soft:rgba(255,106,19,.14);
+  --accent-glow:rgba(255,106,19,.35);
+  --bg:#0f1013; --bg-2:#15171b; --card:#1a1c21; --line:#2a2d34; --line-2:#3c4049;
+  --muted:#8b8f98; --soft:#c2c5cc; --fg:#f6f6f7;
+}
+
+/* фон: графит с тёплым свечением */
+body{background:
+  radial-gradient(60% 45% at 85% -5%,rgba(255,106,19,.16),transparent 70%),
+  radial-gradient(40% 35% at -5% 35%,rgba(255,122,31,.07),transparent 70%),
+  var(--bg) fixed}
+::selection{background:var(--accent);color:#fff}
+
+/* логотип и надписи-метки */
+.logo span,.brandmark span{color:var(--accent)!important;font-weight:600}
+.kicker,.eyebrow{color:var(--accent)!important}
+
+/* главные кнопки */
+.btn-w{background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#fff!important;box-shadow:0 10px 30px -10px var(--accent-glow)}
+.btn-w:hover{background:linear-gradient(135deg,#ff7a26,#ffaa52);box-shadow:0 14px 36px -10px var(--accent-glow)}
+.btn-o:hover,.pill:hover{border-color:var(--accent)!important}
+
+/* выбранные варианты: карточки, марки, чипы, вкладки, состояние */
+.ch:hover,.br:hover,.chip:hover,.tab:hover,.bd:hover{border-color:var(--accent)}
+.ch.sel,.br.sel,.chip.sel,.tab.sel,.bd.sel{background:var(--accent)!important;color:#fff!important;border-color:var(--accent)!important;box-shadow:0 10px 28px -12px var(--accent-glow)}
+.ch.sel .d,.ch.sel .n,.bd.sel span{color:rgba(255,255,255,.82)!important}
+
+/* поля ввода */
+.inp input:focus,.inp select:focus,.inp textarea:focus,.search:focus{border-color:var(--accent)!important;box-shadow:0 0 0 3px var(--accent-soft)}
+input[type=range]{accent-color:var(--accent)}
+.drop:hover,.drop.over{border-color:var(--accent)}
+
+/* анкета: заставка, прогресс, финал */
+.road{background:linear-gradient(90deg,transparent,var(--accent),transparent)!important}
+.progress i::after{background:linear-gradient(90deg,var(--accent),var(--accent-2))!important}
+.ok{background:var(--accent)!important;color:#fff!important;box-shadow:0 0 0 10px var(--accent-soft)}
+
+/* страница «О компании» */
+header.scrolled{background:rgba(15,16,19,.85)!important}
+.hero::before{background:radial-gradient(55% 45% at 75% 30%,rgba(255,106,19,.22),transparent 70%)!important}
+.hero h1 .ln:nth-child(2) span{-webkit-text-stroke-color:var(--accent)!important}
+.sec-head h2 em{color:var(--accent)!important}
+.marquee span:nth-child(odd){color:var(--fg)}
+.marquee span:nth-child(even){color:var(--accent)}
+.svc:hover{border-color:var(--accent)}
+.svc.inv{background:linear-gradient(150deg,var(--accent),var(--accent-2))!important;color:#fff!important;border-color:transparent!important}
+.svc.inv p,.svc.inv .n{color:rgba(255,255,255,.85)!important}
+.of:hover{border-color:var(--accent)!important}
+.of::before{background:var(--accent)!important;color:#fff!important}
+.step .bar{background:linear-gradient(90deg,var(--accent),var(--accent-2))!important}
+.step::before{-webkit-text-stroke-color:var(--accent)!important}
+.pt .ic{border-color:var(--accent);color:var(--accent)}
+.band{background:linear-gradient(135deg,var(--accent) 0%,var(--accent-2) 100%)!important;color:#fff!important}
+.band p{color:rgba(255,255,255,.88)!important}
+.big-card .bg{-webkit-text-stroke-color:rgba(255,106,19,.35)!important}
+.qa summary::after{color:var(--accent)}
+
+/* калькулятор */
+.range{background:linear-gradient(90deg,#3a2c22,var(--accent),#3a2c22)!important}
+.an .w{background:var(--accent)!important}
+.plus{color:var(--accent-2)!important}
+details.own summary .plus-ic{border-color:var(--accent);color:var(--accent)}
+
+/* ИИ-чат */
+.adlc-btn{background:linear-gradient(135deg,var(--accent),var(--accent-2))!important;color:#fff!important;box-shadow:0 10px 30px -6px var(--accent-glow)!important}
+.adlc-btn i{background:#fff!important;box-shadow:0 0 0 4px rgba(255,255,255,.25)!important}
+.adlc{background:var(--bg-2)!important;border-color:var(--line-2)!important}
+.adlc-m .me{background:var(--accent)!important;color:#fff!important}
+.adlc-f button{background:var(--accent)!important;color:#fff!important}
+.adlc-f textarea:focus{border-color:var(--accent)!important}
+.adlc-q button:hover{border-color:var(--accent)!important}
+
+/* шапка анкеты на телефоне: кнопки в одну строку */
+@media (max-width:600px){
+  .top{gap:8px}
+  .top-r{flex-wrap:nowrap;gap:6px}
+  .top-r .pill{white-space:nowrap;padding:7px 11px;font-size:12px}
+  .top-r a[href*="#process"]{display:none}
+}
