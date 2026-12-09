@@ -9,7 +9,7 @@
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://adlauto.kz/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#0f1013">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ru_RU">
 <meta property="og:site_name" content="ADL AUTO">
@@ -156,6 +156,7 @@ body.started #app{opacity:1}
   *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
 </style>
+<link rel="stylesheet" href="theme.css?v=20261209">
 </head>
 <body>
 <noscript><div style="padding:24px;max-width:720px;margin:0 auto;color:#fff;font-family:sans-serif">
@@ -202,7 +203,7 @@ body.started #app{opacity:1}
   const YEARS = Array.from({ length: 32 }, (_, i) => new Date().getFullYear() - i);
 
   const S = { type: null, brand: '', model: '', year: '', mileage: '', monthly: '', monthsLeft: '', payoff: '', downPayment: '',
-    want: '', city: '', name: '', phone: '', comment: '', files: [] };
+    city: '', name: '', phone: '', comment: '', files: [] };
 
   const STEPS = [
     { id: 'type' },
@@ -257,9 +258,8 @@ body.started #app{opacity:1}
         ${field('downPayment', 'Первоначальный взнос при покупке', { unit: '₸', ph: '2 000 000', money: true, mode: 'numeric', opt: true }, 6)}
       </div>` + nav(),
 
-    deal: () => head('Сумма и город', '') +
+    deal: () => head('Ваш город', 'Где находится автомобиль?') +
       `<div class="grid">
-        ${field('want', 'Какую сумму хотите получить', { unit: '₸', ph: '4 000 000', money: true, mode: 'numeric', full: true }, 3)}
         <div class="field full st" ${stg(4)} data-f="city"><label>Город</label>
           <div class="chips">${CITIES.map(c => `<button class="chip ${S.city === c ? 'sel' : ''}" data-city="${c}">${c}</button>`).join('')}</div>
           <div class="inp" style="margin-top:8px"><input id="f-city" placeholder="Другой город" value="${CITIES.includes(S.city) ? '' : esc(S.city)}" autocomplete="off"></div>
@@ -313,7 +313,7 @@ body.started #app{opacity:1}
     if (S.type === 'credit') r.push(
       ['Ежемесячный платёж', money(S.monthly)], ['Осталось платить', S.monthsLeft ? `${S.monthsLeft} мес` : ''],
       ['Сумма досрочного погашения', money(S.payoff)], ['Первоначальный взнос при покупке', money(S.downPayment)]);
-    r.push(['Хочу получить', money(S.want)], ['Город', S.city], ['Имя', S.name], ['Телефон', S.phone],
+    r.push(['Город', S.city], ['Имя', S.name], ['Телефон', S.phone],
       ['Фото/видео', S.files.length ? `${S.files.length} шт. — отправлю в чате` : ''], ['Комментарий', S.comment]);
     return r.filter(([, v]) => v);
   }
@@ -442,7 +442,7 @@ body.started #app{opacity:1}
   back.onclick = () => { if (hist.length) show(hist.pop(), false); };
 
   function restart() {
-    Object.assign(S, { type: null, brand: '', model: '', year: '', mileage: '', monthly: '', monthsLeft: '', payoff: '', downPayment: '', want: '', city: '', name: '', phone: '', comment: '', files: [] });
+    Object.assign(S, { type: null, brand: '', model: '', year: '', mileage: '', monthly: '', monthsLeft: '', payoff: '', downPayment: '', city: '', name: '', phone: '', comment: '', files: [] });
     hist.length = 0; cur = 'intro';
     document.body.classList.remove('started', 'skip');
     if (location.hash) history.replaceState(null, '', location.pathname);
