@@ -156,7 +156,7 @@ footer a:hover{color:var(--fg)}
   .reveal{opacity:1;transform:none}
 }
 </style>
-<link rel="stylesheet" href="theme.css?v=20261209">
+<link rel="stylesheet" href="theme.css?v=20261209b">
 </head>
 <body>
 
@@ -165,7 +165,7 @@ footer a:hover{color:var(--fg)}
     <a href="index.html" class="logo" data-page>ADL <span>AUTO</span></a>
     <nav class="links">
       <a href="calc.html" data-page>Калькулятор</a>
-      <a href="#process">Видео</a>
+      <a href="#story">Видео</a>
       <a href="#services">Услуги</a>
       <a href="#why">Без банков</a>
       <a href="#how">Как это работает</a>
@@ -196,6 +196,17 @@ footer a:hover{color:var(--fg)}
     </div>
   </div>
 
+  <section id="story" style="padding-bottom:0">
+    <div class="wrap">
+      <div class="sec-head reveal"><h2>История<br><em>Армана</em></h2><p>Минута о том, как выбраться из кредита, который стало нечем платить. Со звуком.</p></div>
+      <div class="film reveal" id="storyBox">
+        <video id="story-v" src="assets/story.mp4" poster="assets/story-poster.jpg" controls playsinline preload="metadata" aria-label="Видео: история клиента ADL AUTO"></video>
+        <button type="button" id="storyPlay" style="position:absolute;inset:0;display:grid;place-items:center;background:rgba(0,0,0,.35);border:0;cursor:pointer">
+          <span style="display:inline-flex;align-items:center;gap:12px;padding:18px 30px;border-radius:99px;background:linear-gradient(135deg,#ff6a13,#ff9a3c);color:#fff;font-weight:800;font-size:18px;box-shadow:0 14px 40px -10px rgba(255,106,19,.6)">▶ Смотреть со звуком</span>
+        </button>
+      </div>
+    </div>
+  </section>
   <section id="process" style="padding-bottom:0">
     <div class="wrap">
       <div class="sec-head reveal"><h2>Как проходит<br><em>сделка</em></h2><p>15 секунд: от клиента, которому тяжело платить кредит, до договора, где в плюсе обе стороны.</p></div>
@@ -316,6 +327,9 @@ footer a:hover{color:var(--fg)}
 
   // видео: играет, когда видно на экране
   const film = $('#film'), fb = $('#filmBtn'); let userPaused = false;
+  const sv = $('#story-v'), sp = $('#storyPlay');
+  sp.addEventListener('click', () => { sv.muted = false; sv.currentTime = 0; sv.play(); sp.remove(); });
+  sv.addEventListener('play', () => { if (sp.isConnected) sp.remove(); if (!film.paused) film.pause(); });
   const sync = () => { fb.textContent = film.paused ? '▶ Смотреть' : '❚❚ Пауза'; };
   film.addEventListener('play', sync); film.addEventListener('pause', sync);
   fb.addEventListener('click', () => { if (film.paused) { userPaused = false; film.play(); } else { userPaused = true; film.pause(); } });
