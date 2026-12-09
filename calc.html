@@ -154,7 +154,8 @@ details.how summary:hover{color:var(--fg)}
 @keyframes flash{from{opacity:.3;transform:translateY(4px)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
-<link rel="stylesheet" href="theme.css?v=20261209b">
+<link rel="stylesheet" href="theme.css?v=20261209c">
+<script src="i18n.js?v=20261209"></script>
 </head>
 <body>
 <div class="top">
@@ -450,7 +451,7 @@ details.how summary:hover{color:var(--fg)}
           <div class="note">Вместо просрочек, пени и испорченной кредитной истории — вы <b>передаёте авто ADL AUTO, получаете деньги на руки</b>, а дальнейшие платежи берёт на себя новый покупатель. Всё по договору с юристом.${overdue !== 'no' ? '<br><br><b>Есть просрочки — лучше не тянуть:</b> каждый месяц добавляет пени и снижает сумму на руки.' : ''}</div>
         </div>`;
         if (monthly) msg += `\nПлатёж по кредиту: ${money(monthly, 1000)}/мес${left ? ', осталось ' + left + ' мес' : ''}`;
-        if (overdue !== 'no') msg += `\nПросрочки: ${$('#overdue').selectedOptions[0].text}`;
+        if (overdue !== 'no') msg += `\nПросрочки: ${({ 1: '1 месяц', 2: '2–3 месяца', 3: 'больше 3 месяцев' })[overdue]}`;
       } else {
         html += `<div class="block"><div class="note">Это оценка по ценам объявлений, а не по подтверждённым сделкам. Точную цену выкупа менеджер назовёт после осмотра — обычно в течение дня.</div></div>`;
       }
@@ -498,6 +499,6 @@ details.how summary:hover{color:var(--fg)}
   else render();
 })();
 </script>
-<script src="chat-widget.js" defer></script>
+<script src="chat-widget.js?v=20261209" defer></script>
 </body>
 </html>
