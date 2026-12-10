@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Оценка авто по рыночным аналогам и калькулятор рассрочки | ADL AUTO Астана</title>
-<meta name="description" content="Онлайн-оценка автомобиля по марке, году, пробегу и состоянию кузова. Сколько вы получите на руки за кредитное авто и какой будет ежемесячный платёж в рассрочку без банка. ADL AUTO, Астана.">
+<meta name="description" content="Онлайн-оценка автомобиля по марке, году, пробегу и состоянию кузова. Какой первоначальный взнос вы получите за кредитное авто и какой будет ежемесячный платёж в рассрочку без банка. ADL AUTO, Астана.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://adlauto.kz/calc.html">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -13,7 +13,7 @@
 <meta property="og:locale" content="ru_RU">
 <meta property="og:site_name" content="ADL AUTO">
 <meta property="og:title" content="Калькулятор оценки авто и рассрочки | ADL AUTO">
-<meta property="og:description" content="Оценка авто за минуту, выплата на руки за кредитную машину и платёж в рассрочку без банка.">
+<meta property="og:description" content="Оценка авто за минуту, первоначальный взнос за кредитную машину и платёж в рассрочку без банка.">
 <meta property="og:url" content="https://adlauto.kz/calc.html">
 <meta property="og:image" content="https://adlauto.kz/assets/process-poster.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -155,7 +155,7 @@ details.how summary:hover{color:var(--fg)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 <link rel="stylesheet" href="theme.css?v=20261209c">
-<script src="i18n.js?v=20261210b"></script>
+<script src="i18n.js?v=20261210c"></script>
 </head>
 <body>
 <div class="top">
@@ -438,7 +438,7 @@ details.how summary:hover{color:var(--fg)}
         } else {
           html += `<div class="block"><div class="rlabel">Вы получите на руки</div>
             <div class="big"><span class="n">${fmt(round(p.low))} –</span> <span class="n">${fmt(round(p.high))} <small>₸</small></span></div>
-            <div class="hint">первоначальный взнос, который ADL AUTO выплачивает вам за автомобиль</div></div>`;
+            <div class="hint">первоначальный взнос от нового покупателя. Остаток он выплачивает по графику, в рассрочку без банка</div></div>`;
           msg += `\nОстаток долга: ${p.payoff ? money(p.payoff) : 'не указан'}\nНа руки по калькулятору: ${fmt(round(p.low))} – ${fmt(round(p.high))} ₸`;
         }
         const rows = [];
@@ -448,12 +448,12 @@ details.how summary:hover{color:var(--fg)}
         html += `<div class="block">
           <div class="rlabel">Ваша выгода</div>
           ${rows.length ? `<div class="rows">${rows.join('')}</div>` : ''}
-          <div class="note">Вместо просрочек, пени и испорченной кредитной истории — вы <b>передаёте авто ADL AUTO, получаете деньги на руки</b>, а дальнейшие платежи берёт на себя новый покупатель. Всё по договору с юристом.${overdue !== 'no' ? '<br><br><b>Есть просрочки — лучше не тянуть:</b> каждый месяц добавляет пени и снижает сумму на руки.' : ''}</div>
+          <div class="note">Вместо просрочек, пени и испорченной кредитной истории — вы <b>получаете первоначальный взнос на руки</b>, а остальное новый покупатель выплачивает по графику, в рассрочку без банка. Всё по договору с юристом.${overdue !== 'no' ? '<br><br><b>Есть просрочки — лучше не тянуть:</b> каждый месяц добавляет пени и снижает сумму на руки.' : ''}</div>
         </div>`;
         if (monthly) msg += `\nПлатёж по кредиту: ${money(monthly, 1000)}/мес${left ? ', осталось ' + left + ' мес' : ''}`;
         if (overdue !== 'no') msg += `\nПросрочки: ${({ 1: '1 месяц', 2: '2–3 месяца', 3: 'больше 3 месяцев' })[overdue]}`;
       } else {
-        html += `<div class="block"><div class="note">Это оценка по ценам объявлений, а не по подтверждённым сделкам. Точную цену выкупа менеджер назовёт после осмотра — обычно в течение дня.</div></div>`;
+        html += `<div class="block"><div class="note">Это оценка по ценам объявлений, а не по подтверждённым сделкам. Точную сумму взноса менеджер назовёт после осмотра — обычно в течение дня.</div></div>`;
       }
     }
 
@@ -499,6 +499,6 @@ details.how summary:hover{color:var(--fg)}
   else render();
 })();
 </script>
-<script src="chat-widget.js?v=20261210" defer></script>
+<script src="chat-widget.js?v=20261210b" defer></script>
 </body>
 </html>
