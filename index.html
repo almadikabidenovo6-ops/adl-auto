@@ -157,7 +157,7 @@ body.started #app{opacity:1}
 }
 </style>
 <link rel="stylesheet" href="theme.css?v=20261209c">
-<script src="i18n.js?v=20261210"></script>
+<script src="i18n.js?v=20261210b"></script>
 </head>
 <body>
 <noscript><div style="padding:24px;max-width:720px;margin:0 auto;color:#fff;font-family:sans-serif">
@@ -168,7 +168,7 @@ body.started #app{opacity:1}
 <div id="intro" role="button" tabindex="0" aria-label="Оставить заявку">
   <div class="brand">
     <h1 id="word">ADL AUTO</h1>
-    <div class="sub">АСТАНА · РАССРОЧКА БЕЗ БАНКОВ</div>
+    <div class="sub">АСТАНА · ПОМОЖЕМ ПРОДАТЬ ВАШ АВТО</div>
     <div class="road"></div>
   </div>
   <div class="hint">Нажмите, чтобы оставить заявку</div>
@@ -235,7 +235,7 @@ body.started #app{opacity:1}
 
   /* ================= ЭКРАНЫ ================= */
   const VIEWS = {
-    type: () => head('Ваш автомобиль в кредите?', 'Оценим машину и предложим условия: без банков, с юридическим сопровождением.') +
+    type: () => head('Ваш автомобиль в кредите?', 'Поможем продать вашу машину: оценим её и предложим условия, сделка — с юристом.') +
       `<div class="choices">${[['credit', 'С кредитом', 'Есть действующие кредитные обязательства'], ['clean', 'Без кредита', 'Автомобиль полностью выплачен']]
         .map(([v, t, d], i) => `<button class="ch st ${S.type === v ? 'sel' : ''}" ${stg(i + 3)} data-type="${v}"><span class="n">0${i + 1}</span><span><b>${t}</b><span class="d">${d}</span></span></button>`).join('')}</div>`,
 
@@ -471,6 +471,6 @@ body.started #app{opacity:1}
   if (location.hash === '#start') { document.body.classList.add('skip'); start(); } else intro.focus();
 })();
 </script>
-<script src="chat-widget.js?v=20261209" defer></script>
+<script src="chat-widget.js?v=20261210" defer></script>
 </body>
 </html>
