@@ -97,3 +97,5 @@ details.own summary .plus-ic{border-color:var(--accent);color:var(--accent)}
   .adl-lang button{padding:6px 7px!important}
   .nav .btn{display:none}
 }
+/* первый экран «О компании»: среднее слово белыми буквами на оранжевой плашке */
+.hero h1 .ln:nth-child(2) span{color:#fff!important;-webkit-text-stroke:0!important;background:var(--accent);padding:0 .06em;line-height:1}
